@@ -1,5 +1,6 @@
 import { Globe, House, Scale, Settings } from "lucide-react";
 import { NavLink } from "react-router";
+import ApiStatus from "./ApiStatus";
 
 export default function Sidebar() {
   return (
@@ -72,17 +73,7 @@ export default function Sidebar() {
           alt="World Map"
           className="mb-4 w-full opacity-40 max-sm:hidden"
         />
-        <div className="text-xs">
-          <h6 className="font-medium max-sm:hidden">
-            <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-400" />
-            API Status
-          </h6>
-          <p className="pl-3.5 text-emerald-400 max-sm:hidden">Online</p>
-          <span
-            aria-label="API Status: Online"
-            className="hidden h-2.5 w-2.5 rounded-full bg-emerald-400 max-sm:block"
-          />
-        </div>
+        <ApiStatus />
       </div>
     </aside>
   );
