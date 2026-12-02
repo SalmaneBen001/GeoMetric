@@ -1,13 +1,6 @@
 import type { Country } from "@/types/country";
 import { formatArea, formatCompactNumber } from "@/utils/format";
-import {
-  CirclePlus,
-  Globe2,
-  Info,
-  Map,
-  UserRoundGroup,
-  X,
-} from "lucide-react";
+import { CirclePlus, Globe2, Info, Map, UserRoundGroup, X } from "lucide-react";
 
 interface CountryDetailPanelProps {
   countries: Country[];
@@ -29,7 +22,10 @@ export default function CountryDetailPanel({
         className="flex min-h-72 items-center justify-center rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm"
       >
         <div>
-          <Globe2 className="mx-auto h-9 w-9 text-slate-300" aria-hidden="true" />
+          <Globe2
+            className="mx-auto h-9 w-9 text-slate-300"
+            aria-hidden="true"
+          />
           <h2
             id="country-details-heading"
             className="mt-3 text-base font-semibold text-slate-800"
@@ -88,16 +84,13 @@ export default function CountryDetailPanel({
         <div className="bg-rose-100 px-3 py-3 text-center">
           <dt className="sr-only">Population</dt>
           <dd className="flex flex-col items-center">
-          <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-rose-200 text-brand">
-            <UserRoundGroup className="h-4 w-4" aria-hidden="true" />
-          </span>
+            <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-rose-200 text-brand">
+              <UserRoundGroup className="h-4 w-4" aria-hidden="true" />
+            </span>
             <span className="mt-2 text-base font-bold tabular-nums text-slate-900">
               {formatCompactNumber(country.population)}
             </span>
-            <span
-              aria-hidden="true"
-              className="text-xs text-slate-500"
-            >
+            <span aria-hidden="true" className="text-xs text-slate-500">
               Population
             </span>
           </dd>
@@ -105,9 +98,9 @@ export default function CountryDetailPanel({
         <div className="bg-sky-100 px-3 py-3 text-center">
           <dt className="sr-only">Area</dt>
           <dd className="flex flex-col items-center">
-          <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-sky-200 text-blue-600">
-            <Map className="h-4 w-4" aria-hidden="true" />
-          </span>
+            <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-sky-200 text-blue-600">
+              <Map className="h-4 w-4" aria-hidden="true" />
+            </span>
             <span className="mt-2 text-base font-bold tabular-nums text-slate-900">
               {formatArea(country.area)}
             </span>

@@ -3,49 +3,46 @@ import CountryGrid from "@/components/countries/CountryGrid";
 import CountryTable from "@/components/countries/CountryTable";
 import CountryToolbar from "@/components/countries/CountryToolbar";
 import RegionFilter from "@/components/countries/RegionFilter";
-import type {
-  SortBy,
-  SortDirection,
-  ViewMode,
-  RegionFilterPills,
-} from "@/components/countries/types";
+import type { ViewMode } from "@/components/countries/types";
 import Header from "@/components/layout/Header";
 import Pagination from "@/components/ui/Pagination";
 import useCountries from "@/hooks/useCountries";
+import useCountryFilters from "@/hooks/useCountryFilters";
 import { Globe, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 
 export default function Countries() {
   const { data: countries, isPending, isError, error } = useCountries();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState<SortBy>("");
-  const [sortDirection, setSortDirection] =
-    useState<SortDirection>("ascending");
+  const {
+    search,
+    region,
+    sortBy,
+    sortDirection,
+    page,
+    setSearch,
+    setRegion,
+    setSortBy,
+    setSortDirection,
+    setPage,
+  } = useCountryFilters();
   const [viewMode, setViewMode] = useState<ViewMode>("list");
-  const [selectedRegion, setSelectedRegion] =
-    useState<RegionFilterPills>("all");
   const [selectedCountry, setSelectedCountry] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
 
   const pageSize = 12;
-  const currentIndex = (currentPage - 1) * pageSize;
 
-  const searchedCountries = searchQuery.trim()
+  const query = search.trim().toLowerCase();
+  const searchedCountries = query
     ? countries?.filter(
         (country) =>
-          country.commonName
-            .toLowerCase()
-            .includes(searchQuery.trim().toLowerCase()) ||
-          country.officialName
-            .toLowerCase()
-            .includes(searchQuery.trim().toLowerCase()),
+          country.commonName.toLowerCase().includes(query) ||
+          country.officialName.toLowerCase().includes(query),
       )
     : countries;
 
   const filteredCountries =
-    selectedRegion !== "all"
+    region !== "all"
       ? searchedCountries?.filter((country) =>
-          country.region.toLowerCase().includes(selectedRegion),
+          country.region.toLowerCase().includes(region),
         )
       : searchedCountries;
 
@@ -63,12 +60,14 @@ export default function Countries() {
             comparison = a.area - b.area;
           }
 
-          return sortDirection === "ascending" ? comparison : -comparison;
+          return sortDirection === "asc" ? comparison : -comparison;
         });
 
   const pagesNumber = sortedCountries
     ? Math.ceil(sortedCountries.length / pageSize)
     : 0;
+  const currentPage = Math.min(page, Math.max(pagesNumber, 1));
+  const currentIndex = (currentPage - 1) * pageSize;
   const pageCountries =
     sortedCountries?.slice(currentIndex, currentIndex + pageSize) ?? [];
   const countriesForDetails = sortedCountries ?? [];
@@ -111,32 +110,17 @@ export default function Countries() {
       </Header>
 
       <CountryToolbar
-        searchQuery={searchQuery}
-        setSearchQuery={(nextSearchQuery) => {
-          setSearchQuery(nextSearchQuery);
-          setCurrentPage(1);
-        }}
+        searchQuery={search}
+        setSearchQuery={setSearch}
         sortBy={sortBy}
-        setSortBy={(nextSortBy) => {
-          setSortBy(nextSortBy);
-          setCurrentPage(1);
-        }}
+        setSortBy={setSortBy}
         sortDirection={sortDirection}
-        setSortDirection={(nextSortDirection) => {
-          setSortDirection(nextSortDirection);
-          setCurrentPage(1);
-        }}
+        setSortDirection={setSortDirection}
         viewMode={viewMode}
         setViewMode={setViewMode}
       />
 
-      <RegionFilter
-        selectedRegion={selectedRegion}
-        setSelectedRegion={(nextRegion) => {
-          setSelectedRegion(nextRegion);
-          setCurrentPage(1);
-        }}
-      />
+      <RegionFilter selectedRegion={region} setSelectedRegion={setRegion} />
 
       <section
         aria-label="Country results"
@@ -160,7 +144,7 @@ export default function Countries() {
             <Pagination
               pagesNumber={pagesNumber}
               currentPage={currentPage}
-              setCurrentPage={setCurrentPage}
+              setCurrentPage={setPage}
             />
           )}
         </div>

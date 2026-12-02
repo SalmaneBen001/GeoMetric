@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 
 interface SearchInputProps {
   searchQuery: string;
-  setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
+  setSearchQuery: (query: string) => void;
 }
 
 export default function SearchInput({
@@ -20,7 +20,9 @@ export default function SearchInput({
         aria-label="Search countries"
         placeholder="Search country..."
         value={searchQuery}
-        onChange={(event) => setSearchQuery(event.target.value)}
+        onChange={(event) => {
+          setSearchQuery(event.target.value);
+        }}
         className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20"
       />
     </div>

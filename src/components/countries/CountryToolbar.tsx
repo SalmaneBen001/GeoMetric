@@ -10,11 +10,11 @@ import {
 
 interface CountryToolbarProps {
   searchQuery: string;
-  setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
+  setSearchQuery: (query: string) => void;
   sortBy: SortBy;
-  setSortBy: React.Dispatch<React.SetStateAction<SortBy>>;
+  setSortBy: (sortBy: SortBy) => void;
   sortDirection: SortDirection;
-  setSortDirection: React.Dispatch<React.SetStateAction<SortDirection>>;
+  setSortDirection: (order: SortDirection) => void;
   viewMode: ViewMode;
   setViewMode: React.Dispatch<React.SetStateAction<ViewMode>>;
 }
@@ -41,11 +41,6 @@ export default function CountryToolbar({
             onChange={(event) => {
               const nextSortBy = event.target.value as SortBy;
               setSortBy(nextSortBy);
-              setSortDirection(
-                nextSortBy === "population" || nextSortBy === "area"
-                  ? "descending"
-                  : "ascending",
-              );
             }}
             className="h-11 w-44 appearance-none rounded-xl border border-slate-200 bg-white px-4 pr-9 text-sm font-medium text-slate-700 shadow-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
           >
@@ -65,20 +60,16 @@ export default function CountryToolbar({
         <button
           type="button"
           aria-label={`Current order: ${sortDirection}. Switch to ${
-            sortDirection === "ascending" ? "descending" : "ascending"
+            sortDirection === "asc" ? "desc" : "asc"
           }`}
-          title={`Switch to ${
-            sortDirection === "ascending" ? "descending" : "ascending"
-          } order`}
+          title={`Switch to ${sortDirection === "asc" ? "desc" : "asc"} order`}
           disabled={sortBy === "" || sortBy === "none"}
           onClick={() =>
-            setSortDirection((current) =>
-              current === "ascending" ? "descending" : "ascending",
-            )
+            setSortDirection(sortDirection === "asc" ? "desc" : "asc")
           }
           className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {sortDirection === "ascending" ? (
+          {sortDirection === "asc" ? (
             <ListSortAscending className="h-5 w-5" aria-hidden="true" />
           ) : (
             <ListSortDescending className="h-5 w-5" aria-hidden="true" />

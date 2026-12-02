@@ -1,6 +1,6 @@
 export type SortBy = "" | "none" | "name" | "population" | "area";
 
-export type SortDirection = "ascending" | "descending";
+export type SortDirection = "asc" | "desc";
 
 export type ViewMode = "list" | "grid";
 

@@ -27,12 +27,24 @@ export default function CountryTable({
           </colgroup>
           <thead className="bg-transparent text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr className="border-b border-slate-300">
-              <th scope="col" className="px-4 py-3">Flag</th>
-              <th scope="col" className="px-4 py-3">Name</th>
-              <th scope="col" className="px-4 py-3">Capital</th>
-              <th scope="col" className="px-4 py-3">Region</th>
-              <th scope="col" className="px-4 py-3">Population</th>
-              <th scope="col" className="px-4 py-3">Area (km²)</th>
+              <th scope="col" className="px-4 py-3">
+                Flag
+              </th>
+              <th scope="col" className="px-4 py-3">
+                Name
+              </th>
+              <th scope="col" className="px-4 py-3">
+                Capital
+              </th>
+              <th scope="col" className="px-4 py-3">
+                Region
+              </th>
+              <th scope="col" className="px-4 py-3">
+                Population
+              </th>
+              <th scope="col" className="px-4 py-3">
+                Area (km²)
+              </th>
             </tr>
           </thead>
           <tbody className="text-slate-700">

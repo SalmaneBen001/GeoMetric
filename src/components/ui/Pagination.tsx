@@ -8,7 +8,7 @@ import {
 interface PaginationProps {
   pagesNumber: number;
   currentPage: number;
-  setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
+  setCurrentPage: (page: number) => void;
 }
 
 export default function Pagination({

@@ -40,10 +40,10 @@ export default function AboutUs() {
         </h2>
         <p className="mt-2 leading-6 text-slate-600">
           Country records come from the REST Countries API. Some values may be
-          unavailable or change as the source is updated. GeoMetric treats
-          blank source values as unavailable rather than assuming a value.
-          Indicators not provided by this API, such as GDP or life expectancy,
-          require a separate data source.
+          unavailable or change as the source is updated. GeoMetric treats blank
+          source values as unavailable rather than assuming a value. Indicators
+          not provided by this API, such as GDP or life expectancy, require a
+          separate data source.
         </p>
       </section>
     </article>

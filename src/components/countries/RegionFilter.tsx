@@ -10,8 +10,8 @@ const regions: { label: string; value: RegionFilterPills }[] = [
 ];
 
 interface RegionFilterProps {
-  selectedRegion: RegionFilterPills;
-  setSelectedRegion: React.Dispatch<React.SetStateAction<RegionFilterPills>>;
+  selectedRegion: string;
+  setSelectedRegion: (region: RegionFilterPills) => void;
 }
 
 export default function RegionFilter({
