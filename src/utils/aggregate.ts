@@ -1,22 +1,11 @@
-import type { RegionFilterPills } from "@/components/countries/types";
+import { DASHBOARD_REGIONS } from "@/utils/constants";
+import { REGIONS, type DashboardRegion } from "@/types/region";
 import type { Country } from "@/types/country";
-
-type DataRegion = Exclude<RegionFilterPills, "all">;
-type DashboardRegion = DataRegion | "other";
 
 interface CurrenciesUsage {
     currency: string;
     usage: number;
 }
-
-const regions: DataRegion[] = [
-    "asia",
-    "africa",
-    "europe",
-    "americas",
-    "oceania",
-];
-const dashboardRegions: DashboardRegion[] = [...regions, "other"];
 
 function totalForRegion(
     countries: Country[],
@@ -28,7 +17,7 @@ function totalForRegion(
             const countryRegion = country.region.trim().toLowerCase();
 
             return region === "other"
-                ? !regions.includes(countryRegion as DataRegion)
+                ? !REGIONS.some(({ value }) => value === countryRegion)
                 : countryRegion === region;
         })
         .reduce((total, country) => total + country[metric], 0);
@@ -40,7 +29,7 @@ export function populationByRegion(countries: Country[]) {
         0,
     );
 
-    return dashboardRegions.map((region) => {
+    return DASHBOARD_REGIONS.map((region) => {
         const population = totalForRegion(countries, region, "population");
 
         return {
@@ -58,7 +47,7 @@ export function landAreaByRegion(countries: Country[]) {
         0,
     );
 
-    return dashboardRegions.map((region) => {
+    return DASHBOARD_REGIONS.map((region) => {
         const landArea = totalForRegion(countries, region, "area");
 
         return {
@@ -70,11 +59,15 @@ export function landAreaByRegion(countries: Country[]) {
 }
 
 export function topFiveByPopulation(countries: Country[]): Country[] {
-    return countries.toSorted((a, b) => b.population - a.population).slice(0, 5);
+    return topFiveBy(countries, "population");
 }
 
 export function topFiveByLandArea(countries: Country[]): Country[] {
-    return countries.toSorted((a, b) => b.area - a.area).slice(0, 5);
+    return topFiveBy(countries, "area");
+}
+
+function topFiveBy(countries: Country[], metric: "population" | "area"): Country[] {
+    return countries.toSorted((a, b) => b[metric] - a[metric]).slice(0, 5);
 }
 
 export function topCurrency(countries: Country[]): string {

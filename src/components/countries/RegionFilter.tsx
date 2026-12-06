@@ -1,13 +1,5 @@
-import type { RegionFilterPills } from "./types";
-
-const regions: { label: string; value: RegionFilterPills }[] = [
-  { label: "All", value: "all" },
-  { label: "Asia", value: "asia" },
-  { label: "Africa", value: "africa" },
-  { label: "Europe", value: "europe" },
-  { label: "Americas", value: "americas" },
-  { label: "Oceania", value: "oceania" },
-];
+import { REGION_OPTIONS } from "@/utils/constants";
+import type { RegionFilterPills } from "@/types/region";
 
 interface RegionFilterProps {
   selectedRegion: string;
@@ -24,7 +16,7 @@ export default function RegionFilter({
       aria-label="Filter countries by region"
       className="mb-5 flex flex-wrap gap-2"
     >
-      {regions.map(({ label, value }) => (
+      {REGION_OPTIONS.map(({ label, value }) => (
         <button
           key={value}
           type="button"

@@ -1,18 +1,10 @@
 import type {
-  RegionFilterPills,
   SortBy,
   SortDirection,
 } from "@/components/countries/types";
+import type { RegionFilterPills } from "@/types/region";
+import { REGION_FILTER_VALUES } from "@/utils/constants";
 import { useSearchParams } from "react-router";
-
-const regions: RegionFilterPills[] = [
-  "all",
-  "asia",
-  "africa",
-  "europe",
-  "americas",
-  "oceania",
-];
 
 export default function useCountryFilters() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -20,7 +12,7 @@ export default function useCountryFilters() {
   const search = searchParams.get("q") ?? "";
 
   const regionParam = searchParams.get("region")?.toLowerCase();
-  const region: RegionFilterPills = regions.includes(
+  const region: RegionFilterPills = REGION_FILTER_VALUES.includes(
     regionParam as RegionFilterPills,
   )
     ? (regionParam as RegionFilterPills)

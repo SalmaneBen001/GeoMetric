@@ -1,3 +1,5 @@
+import RegionBarChart from "@/components/charts/RegionBarChart";
+import AreaDonutChart from "@/components/charts/AreaDonutChart";
 import DashboardSection from "@/components/dashboard/DashboardSection";
 import StatsRow from "@/components/dashboard/StatsRow";
 import TopFiveList from "@/components/dashboard/TopFiveList";
@@ -12,7 +14,7 @@ import {
   topFiveByLandArea,
   topFiveByPopulation,
 } from "@/utils/aggregate";
-import { formatArea, formatCompactNumber } from "@/utils/format";
+import { formatArea, formatCompactNumber, formatRegion } from "@/utils/format";
 import {
   ChartNoAxesColumn,
   ChartNoAxesColumnIncreasing,
@@ -37,9 +39,7 @@ export default function Dashboard() {
   const topRegion = regionsPopulation.toSorted(
     (a, b) => b.population - a.population,
   )[0]?.region;
-  const formattedTopRegion = topRegion
-    ? topRegion.charAt(0).toUpperCase() + topRegion.slice(1)
-    : "—";
+  const formattedTopRegion = topRegion ? formatRegion(topRegion) : "—";
 
   if (isPending) return <LoadingState />;
   if (isError) return <ErrorState error={error} />;
@@ -63,14 +63,10 @@ export default function Dashboard() {
         topCurrency={topCurrency(countries) || "—"}
       />
       <DashboardSection icon={ChartNoAxesColumn} heading="Population By Region">
-        <div className="flex min-h-52 items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-sm text-slate-400">
-          Population chart goes here
-        </div>
+        <RegionBarChart regions={regionsPopulation} />
       </DashboardSection>
       <DashboardSection icon={ChartPie} heading="Land Area By Region">
-        <div className="flex min-h-52 items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-sm text-slate-400">
-          Land area chart goes here
-        </div>
+        <AreaDonutChart regions={regionsLandArea} />
       </DashboardSection>
       <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-2">
         <TopFiveList
