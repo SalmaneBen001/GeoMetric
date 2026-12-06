@@ -5,10 +5,12 @@ import CountryToolbar from "@/components/countries/CountryToolbar";
 import RegionFilter from "@/components/countries/RegionFilter";
 import type { ViewMode } from "@/components/countries/types";
 import Header from "@/components/layout/Header";
+import ErrorState from "@/components/ui/ErrorState";
+import LoadingState from "@/components/ui/LoadingState";
 import Pagination from "@/components/ui/Pagination";
 import useCountries from "@/hooks/useCountries";
 import useCountryFilters from "@/hooks/useCountryFilters";
-import { Globe, LoaderCircle } from "lucide-react";
+import { Globe } from "lucide-react";
 import { useState } from "react";
 
 export default function Countries() {
@@ -72,33 +74,8 @@ export default function Countries() {
     sortedCountries?.slice(currentIndex, currentIndex + pageSize) ?? [];
   const countriesForDetails = sortedCountries ?? [];
 
-  if (isPending) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="flex min-h-64 items-center justify-center rounded-xl border border-slate-200 bg-white p-8 text-slate-600 shadow-sm"
-      >
-        <div className="flex items-center gap-3">
-          <LoaderCircle
-            className="h-5 w-5 motion-safe:animate-spin text-brand"
-            aria-hidden="true"
-          />
-          <span className="text-sm font-medium">Loading countries...</span>
-        </div>
-      </div>
-    );
-  }
-  if (isError) {
-    return (
-      <p
-        role="alert"
-        className="rounded-xl border border-rose-200 bg-white p-6 text-sm text-rose-700 shadow-sm"
-      >
-        {error.message}
-      </p>
-    );
-  }
+  if (isPending) return <LoadingState />
+  if (isError) return <ErrorState error={error} />
 
   return (
     <div className="min-w-0">
