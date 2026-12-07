@@ -1,6 +1,6 @@
 import RegionBarChart from "@/components/charts/RegionBarChart";
 import AreaDonutChart from "@/components/charts/AreaDonutChart";
-import DashboardSection from "@/components/dashboard/DashboardSection";
+import SectionCard from "@/components/ui/SectionCard";
 import StatsRow from "@/components/dashboard/StatsRow";
 import TopFiveList from "@/components/dashboard/TopFiveList";
 import Header from "@/components/layout/Header";
@@ -62,12 +62,12 @@ export default function Dashboard() {
         topRegion={formattedTopRegion}
         topCurrency={topCurrency(countries) || "—"}
       />
-      <DashboardSection icon={ChartNoAxesColumn} heading="Population By Region">
+      <SectionCard icon={ChartNoAxesColumn} heading="Population By Region">
         <RegionBarChart regions={regionsPopulation} />
-      </DashboardSection>
-      <DashboardSection icon={ChartPie} heading="Land Area By Region">
+      </SectionCard>
+      <SectionCard icon={ChartPie} heading="Land Area By Region">
         <AreaDonutChart regions={regionsLandArea} />
-      </DashboardSection>
+      </SectionCard>
       <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-2">
         <TopFiveList
           icon={Trophy}

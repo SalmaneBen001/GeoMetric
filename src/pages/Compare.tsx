@@ -3,10 +3,13 @@ import Header from "@/components/layout/Header";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
 import useCountries from "@/hooks/useCountries";
+import useCompare from "@/hooks/useCompare";
 import { Scale } from "lucide-react";
+import ComparisonResults from "@/components/compare/ComparisonResults";
 
 export default function Compare() {
   const { data: countries, isPending, isError, error } = useCountries();
+  const comparison = useCompare(countries ?? []);
 
   if (isPending) return <LoadingState />;
   if (isError) return <ErrorState error={error} />;
@@ -19,7 +22,23 @@ export default function Compare() {
           <h1>Compare Countries</h1>
         </div>
       </Header>
-      <CountrySelectionRow countries={countries} />
+      <CountrySelectionRow
+        countries={countries}
+        firstCountryName={comparison.firstCountryName}
+        secondCountryName={comparison.secondCountryName}
+        onFirstCountryChange={(name) =>
+          comparison.set(name, comparison.secondCountryName)
+        }
+        onSecondCountryChange={(name) =>
+          comparison.set(comparison.firstCountryName, name)
+        }
+      />
+      {comparison.firstCountry && comparison.secondCountry && (
+        <ComparisonResults
+          firstCountry={comparison.firstCountry}
+          secondCountry={comparison.secondCountry}
+        />
+      )}
     </div>
   );
 }

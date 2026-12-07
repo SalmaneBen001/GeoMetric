@@ -2,7 +2,7 @@ import type { Country } from "@/types/country";
 import { formatArea, formatCompactNumber } from "@/utils/format";
 import { ArrowRight, Globe2, type LucideIcon } from "lucide-react";
 import { Link } from "react-router";
-import DashboardSection from "./DashboardSection";
+import SectionCard from "@/components/ui/SectionCard";
 
 interface TopFiveListProps {
   icon: LucideIcon;
@@ -26,7 +26,7 @@ export default function TopFiveList({
     : 0;
 
   return (
-    <DashboardSection
+    <SectionCard
       icon={icon}
       heading={heading}
       action={
@@ -92,6 +92,6 @@ export default function TopFiveList({
           No country data available.
         </p>
       )}
-    </DashboardSection>
+    </SectionCard>
   );
 }

@@ -18,25 +18,16 @@ export default function CountrySelector({
 
   return (
     <article className="flex min-w-0 flex-col items-center gap-5">
-      <div className="relative flex h-12 w-full max-w-sm items-center gap-2 rounded-xl border border-slate-200 bg-white pl-6 pr-3 shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20">
-        {selectedCountry?.flag ? (
-          <img
-            src={selectedCountry.flag}
-            alt=""
-            className="h-6 w-8 shrink-0 rounded-sm object-cover"
-          />
-        ) : selectedCountry ? (
-          <Globe2 className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-        ) : (
-          <Flag className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-        )}
+      <div className="relative h-12 w-full max-w-sm rounded-xl border border-slate-200 bg-white shadow-sm transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20">
         <select
           aria-label="Select a country"
           value={countryName}
           onChange={(event) => setCountryName(event.target.value)}
-          className="h-full min-w-0 flex-1 appearance-none bg-transparent pr-7 text-sm font-semibold text-slate-800 outline-none"
+          className={`absolute inset-0 z-0 h-full w-full appearance-none rounded-xl bg-transparent pl-6 pr-20 text-sm font-semibold outline-none ${countryName ? "text-slate-800" : "text-slate-400"}`}
         >
-          <option value="">Select a country</option>
+          <option value="" disabled className="text-slate-400">
+            Select a country
+          </option>
           {countries.map((country) => (
             <option key={country.uuid} value={country.commonName}>
               {country.commonName}
@@ -44,7 +35,7 @@ export default function CountrySelector({
           ))}
         </select>
         <ChevronDown
-          className={`pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 ${countryName ? "right-14" : "right-7"}`}
+          className={`pointer-events-none absolute top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-500 ${countryName ? "right-12" : "right-3"}`}
           aria-hidden="true"
         />
         {countryName && (
@@ -52,7 +43,7 @@ export default function CountrySelector({
             type="button"
             aria-label={`Clear ${selectedCountry?.commonName ?? "country"} selection`}
             onClick={() => setCountryName("")}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

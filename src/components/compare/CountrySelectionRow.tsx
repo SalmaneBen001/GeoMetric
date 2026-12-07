@@ -1,13 +1,21 @@
-import useCompare from "@/hooks/useCompare";
 import type { Country } from "@/types/country";
 import CountrySelector from "./CountrySelector";
 
+interface CountrySelectionRowProps {
+  countries: Country[];
+  firstCountryName: string;
+  secondCountryName: string;
+  onFirstCountryChange: (name: string) => void;
+  onSecondCountryChange: (name: string) => void;
+}
+
 export default function CountrySelectionRow({
   countries,
-}: {
-  countries: Country[];
-}) {
-  const { firstCountry, secondCountry, set } = useCompare();
+  firstCountryName,
+  secondCountryName,
+  onFirstCountryChange,
+  onSecondCountryChange,
+}: CountrySelectionRowProps) {
 
   return (
     <section
@@ -16,8 +24,8 @@ export default function CountrySelectionRow({
     >
       <CountrySelector
         countries={countries}
-        countryName={firstCountry}
-        setCountryName={(value) => set(value, secondCountry)}
+        countryName={firstCountryName}
+        setCountryName={onFirstCountryChange}
       />
       <div className="relative flex items-center justify-center gap-3 sm:flex-col sm:gap-3">
         <span className="h-px flex-1 bg-slate-200 sm:absolute sm:inset-y-0 sm:left-1/2 sm:h-full sm:w-px sm:-translate-x-1/2" />
@@ -28,8 +36,8 @@ export default function CountrySelectionRow({
       </div>
       <CountrySelector
         countries={countries}
-        countryName={secondCountry}
-        setCountryName={(value) => set(firstCountry, value)}
+        countryName={secondCountryName}
+        setCountryName={onSecondCountryChange}
       />
     </section>
   );

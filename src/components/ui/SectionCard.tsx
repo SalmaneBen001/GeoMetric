@@ -1,19 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-interface DashboardSectionProps {
+interface SectionCardProps {
   icon: LucideIcon;
   heading: string;
   children: ReactNode;
   action?: ReactNode;
 }
 
-export default function DashboardSection({
-  icon: Icon,
-  heading,
-  children,
-  action,
-}: DashboardSectionProps) {
+export default function SectionCard({ icon: Icon, heading, children, action }: SectionCardProps) {
   return (
     <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
