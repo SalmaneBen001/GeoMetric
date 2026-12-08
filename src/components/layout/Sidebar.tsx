@@ -12,7 +12,7 @@ const navItems = [
 export default function Sidebar() {
   return (
     <aside className="sticky top-0 flex h-screen w-48 shrink-0 flex-col items-center justify-between overflow-hidden bg-sidebar px-4 py-6 text-slate-100 max-sm:w-16 max-sm:px-2">
-      <div className="flex flex-col items-center">
+      <div className="flex w-full flex-col items-center">
         <img
           src="/logo.png"
           alt="GeoMetric Logo"
@@ -25,7 +25,7 @@ export default function Sidebar() {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors max-sm:justify-center max-sm:px-0 ${
+                `flex w-full items-center gap-3 rounded-lg py-2 pl-6 pr-3 text-sm font-medium transition-colors max-sm:justify-center max-sm:px-0 ${
                   isActive
                     ? "bg-brand text-white shadow-sm"
                     : "text-slate-300 hover:bg-white/10 hover:text-white"
@@ -38,13 +38,15 @@ export default function Sidebar() {
           ))}
         </nav>
       </div>
-      <div className="w-full rounded-lg bg-sidebar px-3 py-2 max-sm:flex max-sm:justify-center max-sm:px-0">
+      <div className="w-full">
         <img
           src="/world-map.png"
           alt="World Map"
-          className="mb-4 w-full opacity-40 max-sm:hidden"
+          className="mb-4 w-full opacity-100 max-sm:hidden"
         />
-        <ApiStatus />
+        <div className="w-full rounded-lg bg-sidebar px-3 py-2 max-sm:flex max-sm:justify-center max-sm:px-0">
+          <ApiStatus />
+        </div>
       </div>
     </aside>
   );
