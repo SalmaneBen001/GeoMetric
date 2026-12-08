@@ -1,6 +1,7 @@
 import type { Country } from "@/types/country";
 import { formatArea, formatCompactNumber } from "@/utils/format";
 import { CirclePlus, Globe2, Info, Map, UserRoundGroup, X } from "lucide-react";
+import { Link } from "react-router";
 
 interface CountryDetailPanelProps {
   countries: Country[];
@@ -153,14 +154,12 @@ export default function CountryDetailPanel({
         </dl>
       </section>
 
-      <button
-        type="button"
-        disabled
-        title="Country profiles are not available yet"
-        className="mt-5 w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:cursor-not-allowed"
+      <Link
+        to={`/countries/${encodeURIComponent(country.commonName)}`}
+        className="mt-5 block w-full rounded-lg bg-brand px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
       >
         View Full Profile
-      </button>
+      </Link>
     </aside>
   );
 }

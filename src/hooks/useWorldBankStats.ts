@@ -2,13 +2,16 @@ import { fetchCountryWorldBankStats, getWorldBankCountryCode } from "@/api/world
 import type { Country } from "@/types/country";
 import { useQuery } from "@tanstack/react-query";
 
-export default function useWorldBankStats(country: Country) {
-  const countryCode = getWorldBankCountryCode(country);
+export default function useWorldBankStats(country: Country | undefined) {
+  const countryCode = country ? getWorldBankCountryCode(country) : null;
 
   return useQuery({
     queryKey: ["worldBankStats", countryCode],
-    queryFn: () => fetchCountryWorldBankStats(country),
-    enabled: countryCode !== null,
+    queryFn: () => {
+      if (!country) throw new Error("Country is required to load World Bank statistics");
+      return fetchCountryWorldBankStats(country);
+    },
+    enabled: country !== undefined,
     staleTime: 24 * 60 * 60 * 1000,
   });
 }

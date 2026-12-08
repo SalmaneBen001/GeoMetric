@@ -4,7 +4,7 @@ import ApiStatus from "./ApiStatus";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: House, end: true },
-  { to: "/countries", label: "Countries", icon: Globe },
+  { to: "/countries", label: "Countries", icon: Globe, end: true },
   { to: "/compare", label: "Compare", icon: Scale },
   { to: "/settings", label: "Settings", icon: Settings },
 ];

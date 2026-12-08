@@ -17,6 +17,17 @@ body {
   @apply min-h-screen;
 }
 
+.age-composition-pie svg {
+  overflow: visible;
+  transform: perspective(800px) rotateX(52deg);
+  transform-origin: center 58%;
+  filter: drop-shadow(0 14px 4px rgb(15 23 42 / 0.2));
+}
+
+.age-composition-pie .recharts-tooltip-wrapper {
+  z-index: 10 !important;
+}
+
 @layer base {
   h1 {
     @apply text-2xl font-bold tracking-tight text-slate-900;
