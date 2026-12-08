@@ -1,6 +1,6 @@
 import Badge from "@/components/ui/Badge";
 import type { Country } from "@/types/country";
-import { formatArea, formatCompactNumber } from "@/utils/format";
+import { formatFullNumber } from "@/utils/format";
 
 interface ComparisonTableProps {
   firstCountry: Country;
@@ -46,8 +46,8 @@ export default function ComparisonTable({
   const rows: ComparisonRow[] = [
     {
       metric: "Population",
-      firstValue: formatCompactNumber(firstCountry.population),
-      secondValue: formatCompactNumber(secondCountry.population),
+      firstValue: formatFullNumber(firstCountry.population),
+      secondValue: formatFullNumber(secondCountry.population),
       difference: getPercentageDifference(
         firstCountry.population,
         secondCountry.population,
@@ -55,8 +55,8 @@ export default function ComparisonTable({
     },
     {
       metric: "Land Area",
-      firstValue: formatArea(firstCountry.area),
-      secondValue: formatArea(secondCountry.area),
+      firstValue: `${formatFullNumber(firstCountry.area)} km²`,
+      secondValue: `${formatFullNumber(secondCountry.area)} km²`,
       difference: getPercentageDifference(
         firstCountry.area,
         secondCountry.area,

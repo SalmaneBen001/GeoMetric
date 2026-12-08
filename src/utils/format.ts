@@ -7,6 +7,10 @@ export function formatCompactNumber(value: number): string {
   return formatter.format(value);
 }
 
+export function formatFullNumber(value: number): string {
+  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
+}
+
 export function formatArea(area: number): string {
   return `${formatCompactNumber(area)} km²`;
 }

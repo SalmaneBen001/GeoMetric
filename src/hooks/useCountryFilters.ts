@@ -4,19 +4,20 @@ import type {
 } from "@/components/countries/types";
 import type { RegionFilterPills } from "@/types/region";
 import { REGION_FILTER_VALUES } from "@/utils/constants";
+import { useAppSettings } from "@/contexts/useAppSettings";
 import { useSearchParams } from "react-router";
 
 export default function useCountryFilters() {
+  const { settings } = useAppSettings();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const search = searchParams.get("q") ?? "";
 
   const regionParam = searchParams.get("region")?.toLowerCase();
-  const region: RegionFilterPills = REGION_FILTER_VALUES.includes(
-    regionParam as RegionFilterPills,
-  )
-    ? (regionParam as RegionFilterPills)
-    : "all";
+  const region: RegionFilterPills =
+    regionParam === undefined
+      ? settings.defaultRegion
+      : REGION_FILTER_VALUES.find((value) => value === regionParam) ?? "all";
 
   const sortByParam = searchParams.get("sortBy")?.toLowerCase();
   const sortBy: SortBy =
@@ -52,7 +53,7 @@ export default function useCountryFilters() {
 
   function setRegion(nextRegion: RegionFilterPills) {
     updateParams((params) => {
-      if (nextRegion === "all") {
+      if (nextRegion === settings.defaultRegion) {
         params.delete("region");
       } else {
         params.set("region", nextRegion);

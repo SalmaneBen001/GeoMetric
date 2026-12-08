@@ -10,10 +10,12 @@ import LoadingState from "@/components/ui/LoadingState";
 import Pagination from "@/components/ui/Pagination";
 import useCountries from "@/hooks/useCountries";
 import useCountryFilters from "@/hooks/useCountryFilters";
+import { useAppSettings } from "@/contexts/useAppSettings";
 import { Globe } from "lucide-react";
 import { useState } from "react";
 
 export default function Countries() {
+  const { settings } = useAppSettings();
   const { data: countries, isPending, isError, error } = useCountries();
   const {
     search,
@@ -27,10 +29,10 @@ export default function Countries() {
     setSortDirection,
     setPage,
   } = useCountryFilters();
-  const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const [viewMode, setViewMode] = useState<ViewMode>(settings.countryView);
   const [selectedCountry, setSelectedCountry] = useState("");
 
-  const pageSize = 12;
+  const pageSize = settings.rowsPerPage;
 
   const query = search.trim().toLowerCase();
   const searchedCountries = query
@@ -74,8 +76,8 @@ export default function Countries() {
     sortedCountries?.slice(currentIndex, currentIndex + pageSize) ?? [];
   const countriesForDetails = sortedCountries ?? [];
 
-  if (isPending) return <LoadingState />
-  if (isError) return <ErrorState error={error} />
+  if (isPending) return <LoadingState />;
+  if (isError) return <ErrorState error={error} />;
 
   return (
     <div className="min-w-0">
