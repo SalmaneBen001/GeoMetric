@@ -14,7 +14,7 @@ import {
   Save,
   SlidersHorizontal,
 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { Link } from "react-router";
 
 export default function Settings() {
@@ -38,7 +38,7 @@ export default function Settings() {
     setSaveMessage("");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setSaveMessage(saveSettings(draft) ? "Settings saved." : "");
   }
