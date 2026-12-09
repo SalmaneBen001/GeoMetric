@@ -17,6 +17,19 @@ profiles, and side-by-side country comparisons.
   default comparison pair.
 - Manual country-data refresh and settings reset.
 
+## Design references and screenshots
+
+The mockups show the visual direction used as a reference while building the
+interface. The screenshots show the current app; mockup data is illustrative
+and may differ from the live data.
+
+| Page | Design mockup | Current app |
+| ---- | ------------- | ----------- |
+| Dashboard | [View mockup](mockups/dashboard-page.png) | [View full-page screenshot](screenshots/dashboard.png) |
+| Countries | [View mockup](mockups/countries-page.png) | [View full-page screenshot](screenshots/countries.png) |
+| Compare | [View mockup](mockups/compare-page.png) | [View full-page screenshot](screenshots/compare.png) |
+| Country profile | — | [View full-page screenshot](screenshots/country-profile.png) |
+
 ## Requirements
 
 - Node.js 22.22+.
